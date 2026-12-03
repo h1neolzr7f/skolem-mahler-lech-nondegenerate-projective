@@ -1,0 +1,122 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (66e85f4c24469bbad8088e682585ae767a418e53af7425188d7cd6cb537793e6)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (949288913274fe399ade0adb14e08dab322c73123f8f62fd8ba11038165672fa)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof lines (166)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean proof bytes (7{,}190)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement lines (30)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean statement bytes (1{,}298)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (3)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Vandermonde shift tests (4)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Recurrence families tested (7)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total zeros verified (306)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total (n, d) pairs verified (1{,}679)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (9 declarations/anchors)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits joro (MO 271194), SML theorem, and unused algebraicity note",
+      "pass": true
+    },
+    {
+      "check": "Locked 9-author ORCID roster present in main.tex (including zorda & Jasm1ne)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Typography: zero spaces inside \\code{}/\\tcode{} (\\nolinkurl safety)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5023038
+      }
+    }
+  }
+}

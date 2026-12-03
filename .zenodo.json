@@ -1,0 +1,79 @@
+{
+  "title": "Formally Verified Finiteness of Non-Degenerate Projective Zero-Divisor Points of Algebraic Linear Recurrences",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a self-contained, kernel-verified Lean 4 proof (OMA.solution for OMA.S_mo_271194.main, resolving MathOverflow Question 271194 posed by joro on 2017-06-01) establishing that for any exponential-form linear recurrence a(n) = sum_{i=0}^t c_i r_i^n over C with at least one nonzero root r_j != 0 whose zero set admits a finite Skolem-Mahler-Lech arithmetic-progression cover s (where step b = 0 encodes an isolated zero), the set P_nd of projective zero-divisor points P_d = [r_0^{n/d} : ... : r_t^{n/d}] in P(C^{t+1}) arising from zeros a(n) = 0 with d | n (d > 0) and no vanishing nonempty proper subsum among {c_i (r_i^{n/d})^d} is finite.</p><p><strong>Proof Architecture:</strong> The 166-line (7,190-byte) Lean 4.33.1 + Mathlib formalization (3 theorems/lemmas, zero sorry/axiom/native_decide, standard axioms {propext, Classical.choice, Quot.sound} only) proves a matrix-free exponential Vandermonde vanishing lemma (sum_coeff_pow_eq_zero) by Finset induction via the forward-difference shift operator (k+1) - a*(k), which holds even when 0 lies in the support S. For each infinite progression (a_0, b) in s with b > 0, fiberwise grouping by R(i) = r_i^b forces every r_i^b-fiber subsum to vanish at every n = a_0 + b*k. Consequently, any non-degenerate zero in that progression forces all r_i^b = r_j^b != 0 (every root ratio r_i / r_j is a b-th root of unity), collapsing [r_i^{n/d}] by projective scaling to [r_i^{(n/d) mod b}] with (n/d) mod b < b; for isolated zeros (b = 0), n/d <= a_0. Thus P_nd lies inside the explicit finite image pt(M) where M = biUnion_{(a_0,b) in s} (if b = 0 then {0,...,a_0} else {0,...,b-1}), proving the exact dichotomy between projective scaling and proper-subsum cancellation without invoking the unused algebraicity hypotheses once the Skolem-Mahler-Lech cover is given.</p><p><strong>Independent Verification:</strong> A standalone pure-stdlib Python verifier using exact rational and cyclotomic Q(zeta_3) arithmetic validates static Lean hygiene, matrix-free Vandermonde shift elimination (4 test suites including 0 in S and Q(zeta_3)), and 7 concrete algebraic recurrence families spanning 306 zeros and 1,679 zero-divisor pairs (n, d), confirming sharp bound attainment (|P_nd| = |M| = 2), strict necessity of non-degeneracy (infinite unrestricted {P_d} collapsing to P_nd = empty), hybrid infinite-cancellation plus isolated-zero dynamics, and boundary edge cases (r_i = 0, n = 0).</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "linear recurrence sequences",
+    "Skolem-Mahler-Lech theorem",
+    "exponential polynomials",
+    "projective space",
+    "Vandermonde vanishing",
+    "non-degenerate zeros",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/skolem-mahler-lech-nondegenerate-projective",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/271194",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by joro on MathOverflow 271194 (2017-06-01); formalized in Lean 4 as OMA.S_mo_271194.main in lefttosolve2/open-math-agents. Proof SHA-256: 66e85f4c24469bbad8088e682585ae767a418e53af7425188d7cd6cb537793e6."
+}

@@ -1,0 +1,264 @@
+{
+  "generated_at_utc": "2026-12-03T08:17:09Z",
+  "problem_id": "mo-271194",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T08:07:43.421Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"Skolem-Mahler-Lech\" \"projective\" \"Lean\"",
+      "doi": "10.5281/zenodo.22144883",
+      "title": "Projective blowups: a formal and multicentered proof",
+      "publication_date": "2026-08-28",
+      "creators": [
+        "Mayeux, Arnaud"
+      ]
+    },
+    {
+      "query": "\"Skolem-Mahler-Lech\" \"projective\" \"Lean\"",
+      "doi": "10.5281/zenodo.24701218",
+      "title": "A finite syzygy-window criterion for the Hopf algebra cohomology finite-generation problem (Etingof--Ostrik)",
+      "publication_date": "2026-12-01",
+      "creators": [
+        "Yu, Yi"
+      ]
+    },
+    {
+      "query": "\"Skolem-Mahler-Lech\" \"projective\" \"Lean\"",
+      "doi": "10.5281/zenodo.23098205",
+      "title": "The plane quartic of Furio and Lombardo has exactly four rational points",
+      "publication_date": "2026-10-02",
+      "creators": [
+        "mt0-svg"
+      ]
+    },
+    {
+      "query": "\"Skolem-Mahler-Lech\" \"projective\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.19896.97287",
+      "title": "D7.5 Exploitable results and exploitation plans, edition 3, Annex A and B",
+      "publication_date": "2024-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"Skolem-Mahler-Lech\" \"projective\" \"Lean\"",
+      "doi": "10.12688/openreseurope.23950.2",
+      "title": "Retrospective Analysis of Stakeholder Engagement Activities in a Horizon Europe Multi-Actor Project: Evidence from KijaniSpace",
+      "publication_date": "2026-08-21",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"Skolem-Mahler-Lech\" \"projective\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.18909.95203",
+      "title": "Generate the project system thinking framework - Systems Thinking Methodology",
+      "publication_date": "2021-06-30",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"Skolem-Mahler-Lech\" \"projective\" \"Lean\"",
+      "doi": "10.13140/RG.2.2.11590.65603",
+      "title": "CRFS Living Labs innovation action deployment program and action plans",
+      "publication_date": "2023-09-24",
+      "creators": [
+        "Löytty, Tuula"
+      ]
+    },
+    {
+      "query": "\"Skolem-Mahler-Lech\" \"projective\" \"Lean\"",
+      "doi": "10.5281/zenodo.6807834",
+      "title": "Bridging the Gap: Enhancing Digital Discoverability of Special Collections",
+      "publication_date": "2022-07-06",
+      "creators": [
+        "Barry, Adam",
+        "Barker, Andrew"
+      ]
+    },
+    {
+      "query": "mo-271194",
+      "doi": "10.5281/zenodo.271195",
+      "title": "FIGURES 1–8. Spilarctia ssp. adults. 1. S in A new species Spilarctia duda (Lepidoptera: Erebidae, Arctiinae) from China",
+      "publication_date": "2016-12-31",
+      "creators": [
+        "Saldaitis, Aidas",
+        "Pekarsky, Oleg"
+      ]
+    },
+    {
+      "query": "mo-271194",
+      "doi": "10.5281/zenodo.271196",
+      "title": "FIGURES 9–14. Spilarctia ssp. male genitalia, clasping apparatus. 9. S in A new species Spilarctia duda (Lepidoptera: Erebidae, Arctiinae) from China",
+      "publication_date": "2016-12-31",
+      "creators": [
+        "Saldaitis, Aidas",
+        "Pekarsky, Oleg"
+      ]
+    },
+    {
+      "query": "mo-271194",
+      "doi": "10.5281/zenodo.271197",
+      "title": "FIGURES 15–20 in A new species Spilarctia duda (Lepidoptera: Erebidae, Arctiinae) from China",
+      "publication_date": "2016-12-31",
+      "creators": [
+        "Saldaitis, Aidas",
+        "Pekarsky, Oleg"
+      ]
+    },
+    {
+      "query": "mo-271194",
+      "doi": "10.5281/zenodo.6057037",
+      "title": "Spilarctia duda Saldaitis & Pekarsky, 2016, sp. n.",
+      "publication_date": "2016-12-31",
+      "creators": [
+        "Saldaitis, Aidas",
+        "Pekarsky, Oleg"
+      ]
+    },
+    {
+      "query": "mo-271194",
+      "doi": "10.5281/zenodo.16149615",
+      "title": "Observations on some Australian forest insects. 26. Some insects attacking three important tree species",
+      "publication_date": "1972",
+      "creators": [
+        "Moore, K M"
+      ]
+    },
+    {
+      "query": "mo-271194",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-271194",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-271194",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ],
+  "crossref_bibtex_verification": [
+    {
+      "doi": "10.1007/BF02590997",
+      "status": "VERIFIED",
+      "title": "A note on recurring series",
+      "container": "Arkiv för Matematik",
+      "volume": "2",
+      "issue": "5",
+      "page": "417-421",
+      "year": 1953
+    },
+    {
+      "doi": "10.1017/S0305004100030966",
+      "status": "VERIFIED",
+      "title": "On the Taylor coefficients of rational functions",
+      "container": "Mathematical Proceedings of the Cambridge Philosophical Society",
+      "volume": "52",
+      "issue": "1",
+      "page": "39-48",
+      "year": 1956
+    },
+    {
+      "doi": "10.1016/0304-3975(86)90168-4",
+      "status": "VERIFIED",
+      "title": "Une démonstration simple du théorème de Skolem-Mahler-Lech",
+      "container": "Theoretical Computer Science",
+      "volume": "43",
+      "issue": null,
+      "page": "91-98",
+      "year": 1986
+    },
+    {
+      "doi": "10.1017/S0004972700029646",
+      "status": "VERIFIED",
+      "title": "Zeros of recurrence sequences",
+      "container": "Bulletin of the Australian Mathematical Society",
+      "volume": "44",
+      "issue": "2",
+      "page": "215-223",
+      "year": 1991
+    },
+    {
+      "doi": "10.1090/surv/104",
+      "status": "VERIFIED",
+      "title": "Recurrence Sequences",
+      "container": "Mathematical Surveys and Monographs",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "year": 2003
+    },
+    {
+      "doi": "10.1007/s00222-006-0031-0",
+      "status": "VERIFIED",
+      "title": "A Skolem–Mahler–Lech theorem in positive characteristic and finite automata",
+      "container": "Inventiones mathematicae",
+      "volume": "168",
+      "issue": "1",
+      "page": "175-224",
+      "year": 2007
+    },
+    {
+      "doi": "10.1007/978-3-642-33512-9_3",
+      "status": "VERIFIED",
+      "title": "Decision Problems for Linear Recurrence Sequences",
+      "container": "Lecture Notes in Computer Science",
+      "volume": null,
+      "issue": null,
+      "page": "21-28",
+      "year": 2012
+    },
+    {
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "status": "VERIFIED",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "container": "Lecture Notes in Computer Science",
+      "volume": null,
+      "issue": null,
+      "page": "625-635",
+      "year": 2021
+    },
+    {
+      "doi": "10.1145/3372885.3373824",
+      "status": "VERIFIED",
+      "title": "The lean mathematical library",
+      "container": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs",
+      "volume": null,
+      "issue": null,
+      "page": "367-381",
+      "year": 2020
+    }
+  ]
+}

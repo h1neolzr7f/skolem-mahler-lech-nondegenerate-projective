@@ -1,0 +1,572 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.68in,bottom=0.68in,left=0.84in,right=0.84in]{geometry}
+\linespread{0.94}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Pnd}{\mathcal{P}_{\mathrm{nd}}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\Large\textbf{Formally Verified Finiteness of Non-Degenerate Projective\\ Zero-Divisor Points of Algebraic Linear Recurrences}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},\\[3pt]
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/skolem-mahler-lech-nondegenerate-projective}{\code{github.com/h1neolzr7f/skolem-mahler-lech-nondegenerate-projective}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a(n) = \sum_{i=0}^{t} c_i r_i^n$ be an algebraic linear recurrence sequence in exponential form with at least one nonzero characteristic root $r_j \neq 0$. Whenever $a(n) = 0$ and $d > 0$ divides $n$, the vector $(r_0^{n/d}, \dots, r_t^{n/d})$ defines a projective point $P_d = [r_0^{n/d} : \dots : r_t^{n/d}] \in \PP(\C^{t+1})$ lying on the diagonal hypersurface $V_d : \sum_{i=0}^{t} c_i x_i^d = 0$. Posed by \code{joro} as MathOverflow Question~271194 (\emph{``Do almost all zeros of linear recurrence come from scaling or cancellation?''}) and formalized in Lean~4 as \code{OMA.S_mo_271194.main}, the problem asks whether the set $\Pnd$ of all projective points $P_d$ arising from zero-divisor pairs $(n, d)$ that admit \emph{no vanishing nonempty proper subsum} among the monomials $c_i (r_i^{n/d})^d$ is necessarily finite, given a finite Skolem--Mahler--Lech arithmetic-progression cover $s$ of the zero set $Z(a) = \{n \in \N \mid a(n) = 0\}$. We present a completely self-contained, kernel-verified Lean~4 proof (\code{OMA.solution} / \code{OMA.Mo271194Proof.main_proof}) answering this question in the affirmative. Our $166$-line ($7{,}190$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($3$ theorems/lemmas, $0$ custom definitions or instances; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}; standard axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound} only) proves a matrix-free exponential Vandermonde vanishing lemma (\code{sum_coeff_pow_eq_zero}) by \code{Finset} induction via the forward-difference shift operator $(k+1) - a\cdot(k)$, valid even when $0$ belongs to the support. Grouping terms by $r_i^b$-fibers along each infinite progression $(a_0, b) \in s$ ($b > 0$) establishes a sharp dichotomy: either some nonempty proper fiber vanishes identically (cancellation), or else $r_i^b = r_j^b \neq 0$ for every index $i$ (so every ratio $r_i / r_j$ is a $b$-th root of unity), collapsing $P_d$ by projective scaling to $[r_i^{(n/d)\bmod b}]$. Combining this with $n/d \le a_0$ for isolated zeros ($b = 0$) embeds $\Pnd$ into an explicit finite image $\mathrm{pt}(M)$ of size at most $|M|$. Remarkably, once the Skolem--Mahler--Lech cover is assumed, the algebraicity hypotheses on $c_i$ and $r_i$ are never invoked, so the theorem holds over all of $\C$. An independent pure-Python verifier using exact rational and cyclotomic $\Q(\zeta_3)$ arithmetic cross-validates Lean hygiene, shift elimination, and $7$ canonical recurrence families spanning $306$ zeros and $1{,}679$ zero-divisor pairs, confirming sharpness of the progression bound, strict necessity of non-degeneracy, hybrid cancellation-plus-isolated dynamics, and boundary cases ($r_i = 0$, $n = 0$).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Linear recurrence sequences; Skolem--Mahler--Lech theorem; Exponential polynomials; Projective space; Vandermonde vanishing; Non-degenerate zeros; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 11B37 (Primary); 11D61, 14G05, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+The zero set $Z(a) = \{n \in \N \mid a(n) = 0\}$ of a linear recurrence sequence (LRS) over a field of characteristic zero is governed by one of the cornerstone results of twentieth-century number theory: the \emph{Skolem--Mahler--Lech theorem}. Originally proved for rational recurrences by Skolem~\cite{skolem1934verfahren} via $p$-adic power series, extended to algebraic number fields by Mahler~\cite{mahler1935arithmetische,mahler1956taylor}, and established in full generality over arbitrary fields of characteristic zero by Lech~\cite{lech1953note} (with an influential streamlined exposition by Hansel~\cite{hansel1986demonstration} and a comprehensive monograph treatment by Everest, van~der~Poorten, Shparlinski, and Ward~\cite{everest2003recurrence}), the theorem asserts that $Z(a)$ is a finite union of a finite set of isolated zeros and finitely many infinite arithmetic progressions. In sharp contrast, the theorem fails in positive characteristic $p > 0$ (as Lech~\cite{lech1953note} observed via $(1+t)^n - t^n - 1$ over $\F_p(t)$, whose zero set is $\{p^k \mid k \ge 0\}$, later classified via $p$-automatic sets by Derksen~\cite{derksen2007skolem}), and the algorithmic question of deciding whether $Z(a)$ is nonempty---the \emph{Skolem Problem}---remains famously open in order $\ge 5$~\cite{ouaknine2012decision}.
+
+A parallel line of Diophantine investigation connects the zeros of an exponential polynomial
+\begin{equation}
+  \label{eq:recurrence}
+  a(n) \;=\; \sum_{i=0}^{t} c_i r_i^n
+\end{equation}
+to the theory of $S$-unit equations and non-degenerate vanishing sums~\cite{evertse1984sums,vanderpoorten1991zeros}. When $a(n) = 0$ occurs for infinitely many $n$, the cancellation can arise from two qualitatively distinct geometric mechanisms:
+\begin{itemize}
+  \item \textbf{Cancellation (reducible/degenerate vanishing):} the index set $\{0, \dots, t\}$ splits into strictly smaller nonempty subsets whose partial sums vanish independently; or
+  \item \textbf{Projective scaling (root-of-unity periodicity):} all characteristic roots share a common $b$-th power $r_i^b = \lambda \neq 0$, so advancing the exponent by $b$ merely multiplies the entire tuple $(r_0^m, \dots, r_t^m)$ by the nonzero scalar $\lambda \in \C^\times$, leaving its projective class invariant.
+\end{itemize}
+
+In June 2017, the user \code{joro} posed MathOverflow Question~271194~\cite{mo271194}, titled \emph{``Do almost all zeros of linear recurrence come from scaling or cancellation?''}, asking whether this dichotomy holds uniformly across all \emph{divisor quotients} $n/d$ of zero indices:
+\begin{quote}\itshape
+  Assume $a(n) = \sum_{i=0}^{t} c_i r_i^n$ where $r_i$ are the roots of the companion polynomial and $c_i$ are algebraic numbers. The zeros of $a(n)$ are a finite union of arithmetic progressions, possibly of one element. Assume $a(n) = 0$ and $d$ is a divisor of $n$. A point on the projective variety $V_d : 0 = \sum_{i=0}^{t} c_i x_i^d$ is $P_d = (r_0^{n/d}, r_1^{n/d}, \dots, r_t^{n/d})$. For all $d$, is it true that either (1)~the union of all $P_d$ is a finite number of projective points, or (2)~some proper subset sum of the monomials of $V_d$ vanishes at $P_d$?
+\end{quote}
+As of December 2026, MathOverflow Question~271194 remained unanswered (`0` posted answers). The precise finite-cover formulation was formalized in Lean~4 as \code{OMA.S_mo_271194.main} in \code{lefttosolve2/open-math-agents}. In this paper, we present a compact, completely self-contained, kernel-verified Lean~4 proof (\code{OMA.solution}) inside Lean~\code{v4.33.1} + Mathlib~\cite{moura2021lean4,mathlib2020lean}, together with a full mathematical analysis of its quantitative bounds, sharpness, necessity of hypotheses, and independent exact-arithmetic verification.
+
+\begin{theorem}[Main Theorem, \code{OMA.solution} / \code{OMA.Mo271194Proof.main_proof}]
+\label{thm:main}
+Let $t \in \N$ and let $c, r : \mathrm{Fin}(t+1) \to \C$ be complex tuples (in particular, algebraic over $\Q$) such that there exists an index $j \in \mathrm{Fin}(t+1)$ with $r_j \neq 0$. Define $a(n) := \sum_{i=0}^{t} c_i r_i^n$, and suppose the zero set of $a$ admits a finite arithmetic-progression cover $s \in \mathrm{Finset}(\N \times \N)$:
+\begin{equation}
+  \label{eq:cover}
+  \{n \in \N \mid a(n) = 0\} \;=\; \bigcup_{(a_0, b) \in s} \{a_0 + b k \mid k \in \N\},
+\end{equation}
+where a pair $(a_0, 0) \in s$ encodes the isolated zero $n = a_0$. Define the set of \emph{non-degenerate projective zero-divisor points} in $\PP(\C^{t+1})$ by
+\begin{equation}
+  \label{eq:Pnd}
+  \Pnd \;:=\; \left\{ P \in \PP(\C^{t+1}) \;\middle|\;
+  \begin{aligned}
+    &\exists n, d \in \N,\; d > 0 \;\land\; d \mid n \;\land\; a(n) = 0 \\
+    &\land\; \Bigl(\forall \emptyset \neq A \subsetneq \mathrm{Fin}(t+1),\; \sum_{i \in A} c_i \bigl(r_i^{n/d}\bigr)^d \neq 0\Bigr) \\
+    &\land\; P = \bigl[r_0^{n/d} : r_1^{n/d} : \dots : r_t^{n/d}\bigr]
+  \end{aligned}
+  \right\}.
+\end{equation}
+Then $\Pnd$ is \textbf{finite}. More quantitatively, setting
+\begin{equation}
+  \label{eq:Mset}
+  M \;:=\; \bigcup_{(a_0, b) \in s}
+  \begin{cases}
+    \{0, 1, \dots, a_0\} & \text{if } b = 0, \\
+    \{0, 1, \dots, b - 1\} & \text{if } b > 0,
+  \end{cases}
+  \qquad
+  \mathrm{pt}(m) := \bigl[r_0^m : \dots : r_t^m\bigr] \in \PP(\C^{t+1}),
+\end{equation}
+we have the explicit inclusion $\Pnd \subseteq \mathrm{pt}(M)$, and hence
+\begin{equation}
+  \label{eq:bound}
+  |\Pnd| \;\le\; |\mathrm{pt}(M)| \;\le\; |M| \;\le\; \sum_{\substack{(a_0, b) \in s \\ b = 0}} (a_0 + 1) \;+\; \sum_{\substack{(a_0, b) \in s \\ b > 0}} b.
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Scope, Unused Algebraicity, and Root-of-Unity Non-Degeneracy]
+\label{rem:scope}
+Three structural points illuminate Theorem~\ref{thm:main} and its exact relationship to the classical literature:
+\begin{enumerate}
+  \item \textbf{Role of the Skolem--Mahler--Lech premise and unused algebraicity:} Because \code{OMA.S_mo_271194.main} explicitly takes the finite progression cover $s$ satisfying~\eqref{eq:cover} as a hypothesis, our Lean~4 proof \code{main_proof} \emph{never invokes} the algebraicity hypotheses \code{_hc} and \code{_hr}. Indeed, the entire argument uses only field arithmetic in $\C$ (specifically, that $\C$ is an integral domain so $x - a \neq 0$ for distinct $x, a$, and that nonzero powers $(r_j^b)^q$ are units in $\C^\times$). Over $\overline{\Q}$ (or any field of characteristic $0$), the classical Skolem--Mahler--Lech theorem~\cite{skolem1934verfahren,mahler1935arithmetische,lech1953note} guarantees that a finite cover $s$ always exists; algebraicity thus serves to discharge the Skolem--Mahler--Lech premise in the informal MathOverflow setting, whereas our formal proof establishes the sharp conditional implication unconditionally over $\C$.
+  \item \textbf{Simple-root exponential form:} Both MathOverflow~271194~\cite{mo271194} and \code{OMA.S_mo_271194.main} consider exponential sums $a(n) = \sum_{i=0}^t c_i r_i^n$ with constant coefficients $c_i$ (corresponding to simple characteristic roots, without polynomial factors $P_i(n) r_i^n$ from repeated roots). Note, however, that \code{OMA.S_mo_271194.main} does \emph{not} require the roots $r_i$ to be pairwise distinct or all nonzero---only that at least one root $r_j \neq 0$ ensures projective well-definedness. Our proof handles duplicate roots and zero roots $r_i = 0$ without modification.
+  \item \textbf{Link to non-degenerate recurrences:} In the final remark of~\cite{mo271194}, \code{joro} noted that condition~(1) is related to recurrences having some ratio $r_i/r_j$ not a root of unity. Corollary~\ref{cor:nonroot} below makes this connection exact: if $r_i / r_j$ fails to be a root of unity for even a single index $i$, then \emph{no} infinite progression $(a_0, b) \in s$ ($b > 0$) can contribute any point to $\Pnd$---every non-degenerate zero must be isolated ($b = 0$).
+\end{enumerate}
+\end{remark}
+
+\section{Formal Statement and Projective Geometry of Zero-Divisor Points}
+\label{sec:statement}
+
+\subsection{The Lean~4 Target \texorpdfstring{\code{OMA.S_mo_271194.main}}{OMA.S\_mo\_271194.main}}
+
+The upstream formalization \code{lean/OMAStatements/S_mo_271194.lean} ($30$ lines, $1{,}298$ bytes; SHA-256 \tcode{949288913274fe399ade0adb14e08dab322c73123f8f62fd8ba11038165672fa}) imports Mathlib, opens \code{BigOperators} and \code{LinearAlgebra.Projectivization}, and defines the exponential-form recurrence
+\[
+  \code{recurrence}\;c\;r\;n \;:=\; \sum_{i : \mathrm{Fin}(t+1)} c_i \cdot r_i^n.
+\]
+The target proposition \code{OMA.S_mo_271194.main} asserts that for every $t : \N$, every $c, r : \mathrm{Fin}(t+1) \to \C$ algebraic over $\Q$, every witness index $j : \mathrm{Fin}(t+1)$ with $r_j \neq 0$, and every finite cover $s : \mathrm{Finset}(\N \times \N)$ satisfying
+\[
+  \{n \mid \code{recurrence}\;c\;r\;n = 0\} \;=\; \bigcup_{p \in s} \mathrm{Set.range}\,(\lambda k : \N \Rightarrow p.1 + p.2 \cdot k),
+\]
+the projective subset
+\[
+  \Bigl\{ P : \PP_{\C}(\mathrm{Fin}(t+1) \to \C) \;\Big|\;
+  \exists n, d : \N,\; 0 < d \land d \mid n \land \code{recurrence}\;c\;r\;n = 0 \land \mathrm{ND}(n, d) \land P = \mathrm{pt}(n/d) \Bigr\}
+\]
+satisfies \code{Set.Finite}, where $\mathrm{ND}(n, d)$ abbreviates the non-degeneracy predicate
+\[
+  \forall A : \mathrm{Finset}(\mathrm{Fin}(t+1)),\; A.\code{Nonempty} \to A \neq \code{Finset.univ} \to \sum_{i \in A} c_i \cdot (r_i^{n/d})^d \neq 0,
+\]
+and $\mathrm{pt}(m)$ is constructed via Mathlib's \code{Projectivization.mk} using the nonzero-vector proof
+\[
+  \lambda h \Rightarrow (\code{pow_ne_zero}\;m\;hj)\;(\code{congrFun}\;h\;j).
+\]
+Notice three subtle modeling features of this Lean~4 formalization that any valid proof must respect:
+\begin{enumerate}
+  \item \textbf{Isolated zeros via $b = 0$:} When $p = (a_0, 0) \in s$, $\mathrm{Set.range}\,(\lambda k \Rightarrow a_0 + 0 \cdot k) = \{a_0\}$, uniformly encoding isolated zeros alongside infinite progressions ($p.2 > 0$) inside a single \code{Finset} of pairs.
+  \item \textbf{Arbitrary positive divisors of $n = 0$:} If $a(0) = \sum_i c_i = 0$, then \emph{every} positive integer $d > 0$ satisfies $d \mid 0$ in $\N$, yet the natural quotient is uniformly $0 / d = 0$, producing the single projective point $\mathrm{pt}(0) = [1 : \dots : 1]$ (since $x^0 = 1$ in $\C$, including $0^0 = 1$ in Lean).
+  \item \textbf{Permitted zero roots ($r_i = 0$ for $i \neq j$):} Only a single root $r_j$ is assumed nonzero. Any other root $r_i$ may vanish, meaning that the $b$-th power image $S = \{r_i^b \mid i \in \mathrm{Fin}(t+1)\}$ may contain $0 \in S$. A Vandermonde lemma that blindly divides by elements of $S$ would fail on this boundary case!
+\end{enumerate}
+
+\subsection{Diagonal Hypersurfaces \texorpdfstring{$V_d$}{Vd} and Necessity of Non-Degeneracy}
+
+For each integer $d > 0$, consider the projective Fermat-type hypersurface
+\[
+  V_d \;:=\; \left\{ [x_0 : \dots : x_t] \in \PP(\C^{t+1}) \;\middle|\; \sum_{i=0}^{t} c_i x_i^d = 0 \right\}.
+\]
+Whenever $d \mid n$, the identity $(r_i^{n/d})^d = r_i^{(n/d)\cdot d} = r_i^n$ shows that $a(n) = 0$ if and only if $P_d := [r_0^{n/d} : \dots : r_t^{n/d}] \in V_d$. Inside $V_d$, each nonempty proper subset $A \subsetneq \mathrm{Fin}(t+1)$ cuts out a \emph{degenerate subvariety}
+\[
+  V_d^{(A)} \;:=\; \left\{ [x_0 : \dots : x_t] \in V_d \;\middle|\; \sum_{i \in A} c_i x_i^d = 0 \;\land\; \sum_{i \notin A} c_i x_i^d = 0 \right\}.
+\]
+The non-degeneracy predicate $\mathrm{ND}(n, d)$ requires precisely that $P_d$ lies in the open complement $V_d^{\circ} := V_d \setminus \bigcup_{\emptyset \neq A \subsetneq \mathrm{Fin}(t+1)} V_d^{(A)}$. This mirrors the classical $S$-unit equation framework of Evertse~\cite{evertse1984sums} and van~der~Poorten--Schlickewei~\cite{vanderpoorten1991zeros}, where finiteness of projective solutions to $x_0 + \dots + x_t = 0$ holds \emph{only} after excising vanishing proper subsums. The next proposition confirms that omitting $\mathrm{ND}(n, d)$ breaks Theorem~\ref{thm:main} completely.
+
+\begin{proposition}[Strict Necessity of Non-Degeneracy]
+\label{prop:necessity}
+Consider the $4$-term rational linear recurrence ($t = 3$, Family~\code{F3}) given by $c = (1, -1, 1, -1)$ and $r = (2, -2, 3, -3)$:
+\[
+  a(n) \;=\; 2^n - (-2)^n + 3^n - (-3)^n \;=\; (2^n + 3^n)\bigl(1 - (-1)^n\bigr).
+\]
+Its exact zero set is the single infinite arithmetic progression $Z(a) = \{2k \mid k \in \N\}$ (cover $s = \{(0, 2)\}$). Then:
+\begin{enumerate}
+  \item the \emph{unrestricted} set of projective zero-divisor points $\mathcal{P}_{\mathrm{all}} = \{[r_i^{n/d}] \mid d > 0,\, d \mid n,\, a(n) = 0\}$ is \textbf{infinite} (already containing $91$ distinct projective points for $n \le 120$);
+  \item the \emph{non-degenerate} subset satisfies $\Pnd = \emptyset$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For every $m \ge 1$, taking $n = 2m \in Z(a)$ and $d = 2$ yields $n/d = m$ and the projective point
+\[
+  P_2(2m) \;=\; \bigl[2^m : (-2)^m : 3^m : (-3)^m\bigr] \;=\; \bigl[1 : (-1)^m : (3/2)^m : (-3/2)^m\bigr] \in \PP(\C^4).
+\]
+Since $(3/2)^m$ is strictly increasing in $m$, all points $P_2(2m)$ ($m \ge 1$) are pairwise distinct, so $\mathcal{P}_{\mathrm{all}}$ is infinite. On the other hand, at every even zero $n = 2k$, the nonempty proper subset $A = \{0, 1\} \subsetneq \mathrm{Fin}(4)$ satisfies $c_0 r_0^{2k} + c_1 r_1^{2k} = 2^{2k} - (-2)^{2k} = 0$, so every zero is degenerate and $\Pnd = \emptyset$.
+\end{proof}
+
+\section{Matrix-Free Exponential Vandermonde Vanishing}
+\label{sec:vandermonde}
+
+The algebraic engine behind Theorem~\ref{thm:main} is a classical linear-independence fact for geometric sequences $\{x^k\}_{k \ge 0}$: a finite complex linear combination of distinct exponential sequences vanishes for all $k \in \N$ only if every coefficient vanishes. Rather than constructing a Vandermonde matrix, computing its determinant, and handling the $x = 0$ convention separately, \code{lean/mo-271194.lean} proves this result directly by elementary \code{Finset} induction using the forward-difference shift operator.
+
+\begin{lemma}[Exponential Vandermonde Vanishing, \code{sum_coeff_pow_eq_zero}]
+\label{lem:vandermonde}
+Let $S \subset \C$ be a finite set and let $w : \C \to \C$ be any weight function such that
+\begin{equation}
+  \label{eq:vanish-hyp}
+  \forall k \in \N, \qquad \sum_{x \in S} w(x)\, x^k \;=\; 0.
+\end{equation}
+Then $w(x) = 0$ for every $x \in S$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on the finite set $S$ (\code{Finset.induction_on} generalizing $w$).
+\begin{itemize}
+  \item \textbf{Base case ($S = \emptyset$):} Vacuously true, as no $x \in \emptyset$ exists.
+  \item \textbf{Inductive step ($S = \{a\} \cup s$ with $a \notin s$):} For every $k \in \N$, evaluate~\eqref{eq:vanish-hyp} at $k+1$ and at $k$, expand over $\mathrm{insert}\;a\;s$, and form the shifted difference:
+  \begin{align*}
+    0 &\;=\; \Bigl(w(a)\,a^{k+1} + \sum_{x \in s} w(x)\,x^{k+1}\Bigr)
+           \;-\; a\Bigl(w(a)\,a^k + \sum_{x \in s} w(x)\,x^k\Bigr) \\
+      &\;=\; \underbrace{\bigl(w(a)\,a^{k+1} - a\cdot w(a)\,a^k\bigr)}_{=\,0}
+           \;+\; \sum_{x \in s} \bigl(w(x)\,x^{k+1} - a\cdot w(x)\,x^k\bigr) \\
+      &\;=\; \sum_{x \in s} \bigl(w(x)\,(x - a)\bigr)\, x^k.
+  \end{align*}
+  Defining the shifted weight function $w'(x) := w(x)\,(x - a)$, the inductive hypothesis applied to $(s, w')$ yields $w(x)\,(x - a) = 0$ for all $x \in s$. Because $a \notin s$, every $x \in s$ satisfies $x - a \neq 0$; since $\C$ is an integral domain, we conclude $w(x) = 0$ for all $x \in s$.
+
+  Finally, to show $w(a) = 0$, substitute $k = 0$ into~\eqref{eq:vanish-hyp}:
+  \[
+    0 \;=\; w(a)\,a^0 + \sum_{y \in s} w(y)\,y^0 \;=\; w(a)\cdot 1 + \sum_{y \in s} 0\cdot y^0 \;=\; w(a).
+  \]
+\end{itemize}
+Hence $w(x) = 0$ for every $x \in \{a\} \cup s$.
+\end{proof}
+
+\begin{remark}[Zero-Root Safety and Formalization Economy]
+\label{rem:vandermonde-zero}
+Observe how gracefully Lemma~\ref{lem:vandermonde} handles the boundary case $0 \in S$:
+\begin{enumerate}
+  \item The shift step $F(k+1) - a F(k)$ never divides by $a$ or $x$; it cancels the $a$-term purely by the ring identity $w(a)\,a^{k+1} - a(w(a)\,a^k) = 0$ (even if $a = 0$) and cancels $(x - a) \neq 0$ using only $x \neq a$ (even if $x = 0$ or $a = 0$).
+  \item Evaluating at $k = 0$ relies on $a^0 = 1$ (\code{pow_zero}), which holds unconditionally for $a = 0$ in Lean and Mathlib. Had~\eqref{eq:vanish-hyp} only been assumed for $k \ge 1$, the weight $w(0)$ would be completely unconstrained! In our application to an arithmetic progression $a_0 + b k'$ ($k' \in \N$), $k' = 0$ corresponds to the valid starting zero $n = a_0$, so~\eqref{eq:vanish-hyp} indeed holds for all $k' \ge 0$.
+  \item In Lean~4, \code{sum_coeff_pow_eq_zero} occupies just $44$ lines (L19--L62) and depends only on \code{Finset.induction_on}, \code{ring}, \code{linear_combination}, and \code{mul_eq_zero}, bypassing matrix determinants and \code{Matrix.det_vandermonde} entirely. Moreover, the proof is valid over \emph{any} commutative integral domain (not merely $\C$).
+\end{enumerate}
+\end{remark}
+
+\section{Fiberwise Decomposition and the Scaling-vs-Cancellation Dichotomy}
+\label{sec:mainproof}
+
+We now present the complete proof of Theorem~\ref{thm:main}, faithfully mirroring \code{OMA.Mo271194Proof.main_proof} (L64--L162 of \code{lean/mo-271194.lean}) and illustrated structurally in Figure~\ref{fig:architecture}.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw, rounded corners=3pt, font=\scriptsize, inner sep=5pt, align=center},
+  inp/.style={box, draw=black!80, fill=gray!10, font=\scriptsize\bfseries},
+  iso/.style={box, draw=teal!75!black, fill=teal!8},
+  inf/.style={box, draw=blue!75!black, fill=blue!7},
+  lem/.style={box, draw=violet!75!black, fill=violet!8},
+  can/.style={box, draw=red!75!black, fill=red!9},
+  sca/.style={box, draw=orange!80!black, fill=orange!10},
+  fin/.style={box, draw=teal!85!black, fill=teal!18, font=\scriptsize\bfseries},
+]
+  \node[inp] (start) at (0, 0) {Zero-divisor point $P = \mathrm{pt}(n/d) \in \Pnd$\\$d > 0,\; d \mid n,\; a(n) = 0,\; \mathrm{ND}(n, d)$};
+
+  \node[inp] (cov) at (0, -1.35) {Progression cover $s$ (\code{hcov}):\\$\exists (a_0, b) \in s,\; \exists k \in \N,\; n = a_0 + bk$};
+
+  % Left branch: b = 0
+  \node[iso] (b0) at (-5.05, -3.05) {\textbf{Branch 1: Isolated Zero ($b = 0$)}\\$n = a_0 \implies m = n/d \le a_0$\\$m \in \{0, \dots, a_0\} \subseteq M$};
+
+  % Right branch: b > 0
+  \node[inf] (bpos) at (2.55, -3.05) {\textbf{Branch 2: Infinite Progression ($b > 0$)}\\Define $R(i) := r_i^b$, support $S := R(\mathrm{Fin}(t+1))$\\Fiberwise regrouping (\code{sum_fiberwise_of_maps_to}):\\$\forall k' \in \N,\; \sum_{x \in S} W_x\, x^{k'} = 0$,\;\; $W_x := \sum_{R(i)=x} c_i r_i^{a_0}$};
+
+  \node[lem] (vand) at (2.55, -4.90) {\textbf{Lemma~\ref{lem:vandermonde}} (\code{sum_coeff_pow_eq_zero})\\Shift elimination $F(k'+1) - a F(k')$ (safe even if $0 \in S$)\\$\Longrightarrow\; \forall x \in S,\; W_x = 0$};
+
+  \node[inf] (fiber) at (2.55, -6.50) {Anchor fiber $x_0 := r_j^b \neq 0$,\;\; $A := \{i \mid r_i^b = x_0\} \ni j$ (nonempty)\\$\sum_{i \in A} c_i (r_i^{n/d})^d = W_{x_0}\, x_0^k = 0$};
+
+  % Split: Cancellation vs Scaling (cleanly separated horizontally!)
+  \node[can] (cancel) at (-1.15, -8.35) {\textbf{Cancellation ($A \neq \mathrm{Fin}(t+1)$)}\\$A$ is a nonempty proper vanishing subsum\\Contradicts $\mathrm{ND}(n, d)$ (\code{hsub})\\$\Longrightarrow$ \textbf{Impossible for $P \in \Pnd$}};
+
+  \node[sca] (scale) at (5.55, -8.35) {\textbf{Projective Scaling ($A = \mathrm{Fin}(t+1)$)}\\$\forall i,\; r_i^b = r_j^b \neq 0$ (all $r_i/r_j$ are $b$-th roots of unity)\\$m = n/d = bq + \mathrm{rem}$ ($0 \le \mathrm{rem} < b$); $u := (r_j^b)^q \in \C^\times$\\$u \cdot r_i^{\mathrm{rem}} = r_i^m \implies P = \mathrm{pt}(m) = \mathrm{pt}(\mathrm{rem})$};
+
+  % Convergence node cleanly below everything!
+  \node[fin] (done) at (0.35, -10.20) {\textbf{Explicit Finite Inclusion:} $\Pnd \subseteq \mathrm{pt}(M)$ where $M := \bigcup_{(a_0, b) \in s} \bigl(\text{if } b=0 \text{ then } \{0,\dots,a_0\} \text{ else } \{0,\dots,b-1\}\bigr)$\\$\Longrightarrow\; \code{Set.Finite}\;\Pnd$ with $|\Pnd| \le |M|$};
+
+  % Arrows
+  \draw[->, thick] (start) -- (cov);
+  \draw[->, teal!75!black, thick] (cov.west) -| node[above, pos=0.25, font=\scriptsize\bfseries] {$b = 0$} (b0.north);
+  \draw[->, blue!75!black, thick] (cov.east) -| node[right, pos=0.72, font=\scriptsize\bfseries] {$b > 0$} (bpos.north);
+  \draw[->, violet!75!black, thick] (bpos) -- (vand);
+  \draw[->, blue!75!black, thick] (vand) -- (fiber);
+  \draw[->, red!75!black, thick] (fiber.south) -- ++(0,-0.28) -| (cancel.north);
+  \draw[->, orange!80!black, thick] (fiber.south) -- ++(0,-0.28) -| (scale.north);
+  \draw[->, teal!80!black, thick] (b0.south) -- (b0.south |- done.north);
+  \draw[->, orange!80!black, thick] (scale.south) -- (scale.south |- done.north);
+\end{tikzpicture}%
+}
+\caption{Architecture of the formally verified Lean~4 proof \code{OMA.Mo271194Proof.main_proof}, illustrating the exact dichotomy between proper-subsum cancellation ($A \neq \mathrm{Fin}(t+1)$) and projective scaling ($A = \mathrm{Fin}(t+1)$) along infinite Skolem--Mahler--Lech progressions ($b > 0$), unified with isolated zeros ($b = 0$) inside the explicit finite image $\mathrm{pt}(M)$.}
+\label{fig:architecture}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Define the finite set of natural indices $M \in \mathrm{Finset}(\N)$ and the projective map $\mathrm{pt} : \N \to \PP(\C^{t+1})$ exactly as in~\eqref{eq:Mset}. Because $M$ is finite, its image $\mathrm{pt}(M) \subset \PP(\C^{t+1})$ is finite (\code{M.finite_toSet.image}\;\code{pt}). It therefore suffices to prove $\Pnd \subseteq \mathrm{pt}(M)$.
+
+Let $P \in \Pnd$, and choose $n, d \in \N$ such that $d > 0$, $d \mid n$, $a(n) = 0$, the non-degeneracy condition $\mathrm{ND}(n, d)$ holds, and $P = \mathrm{pt}(n/d)$. By the progression-cover hypothesis~\eqref{eq:cover}, there exist $p = (a_0, b) \in s$ and $k \in \N$ such that
+\[
+  n \;=\; a_0 + b k.
+\]
+We split into two cases according to whether $b = 0$ or $b > 0$.
+
+\paragraph{Case 1: Isolated zero ($b = 0$).}
+Then $n = a_0 + 0 \cdot k = a_0$. Since $d \ge 1$, natural division satisfies $n / d \le n = a_0$ (\code{Nat.div_le_self}), so $n / d \in \{0, 1, \dots, a_0\} \subseteq M$. Thus $P = \mathrm{pt}(n/d) \in \mathrm{pt}(M)$.
+
+\paragraph{Case 2: Infinite progression ($b > 0$).}
+Define the $b$-th power map $R : \mathrm{Fin}(t+1) \to \C$ by $R(i) := r_i^b$, and let $S := \{R(i) \mid i \in \mathrm{Fin}(t+1)\} \in \mathrm{Finset}(\C)$ be its finite image. For each $x \in S$, denote the $x$-fiber by $A_x := \{i \in \mathrm{Fin}(t+1) \mid r_i^b = x\}$ and its initial fiber weight by
+\[
+  W_x \;:=\; \sum_{i \in A_x} c_i\, r_i^{a_0}.
+\]
+For every $k' \in \N$, the index $a_0 + b k'$ belongs to the right-hand side of~\eqref{eq:cover}, hence $a(a_0 + b k') = 0$. Partitioning $\mathrm{Fin}(t+1)$ along the fibers of $R$ (\code{Finset.sum_fiberwise_of_maps_to}) yields
+\begin{align*}
+  0 \;=\; a(a_0 + b k')
+    &\;=\; \sum_{i=0}^{t} c_i\, r_i^{a_0 + b k'}
+     \;=\; \sum_{x \in S} \sum_{i \in A_x} c_i\, r_i^{a_0}\, (r_i^b)^{k'} \\
+    &\;=\; \sum_{x \in S} \Bigl(\sum_{i \in A_x} c_i\, r_i^{a_0}\Bigr) x^{k'}
+     \;=\; \sum_{x \in S} W_x\, x^{k'} \qquad (\forall k' \in \N).
+\end{align*}
+Applying Lemma~\ref{lem:vandermonde} (\code{sum_coeff_pow_eq_zero}) immediately gives
+\begin{equation}
+  \label{eq:fiber-zero}
+  \forall x \in S, \qquad W_x \;=\; \sum_{i \in A_x} c_i\, r_i^{a_0} \;=\; 0.
+\end{equation}
+
+Now focus on the \emph{anchor fiber} determined by the guaranteed nonzero root $r_j \neq 0$: set $x_0 := R(j) = r_j^b \in S$ and $A := A_{x_0} = \{i \in \mathrm{Fin}(t+1) \mid r_i^b = x_0\}$. Clearly $j \in A$, so $A$ is nonempty (\code{hA_ne}). Since $d \mid n$, we have $(n/d)\cdot d = n$ (\code{Nat.div_mul_cancel}), and therefore the subsum over $A$ at $P_d$ evaluates to
+\begin{align*}
+  \sum_{i \in A} c_i \bigl(r_i^{n/d}\bigr)^d
+  &\;=\; \sum_{i \in A} c_i\, r_i^n
+   \;=\; \sum_{i \in A} c_i\, r_i^{a_0 + bk}
+   \;=\; \sum_{i \in A} c_i\, r_i^{a_0}\, (r_i^b)^k \\
+  &\;=\; \Bigl(\sum_{i \in A} c_i\, r_i^{a_0}\Bigr) x_0^k
+   \;=\; W_{x_0}\, x_0^k \;=\; 0,
+\end{align*}
+using~\eqref{eq:fiber-zero} in the final equality.
+
+We claim that $A = \mathrm{Fin}(t+1)$. Indeed, if $A \neq \mathrm{Fin}(t+1)$, then $A$ would be a nonempty proper subset of $\mathrm{Fin}(t+1)$ whose subsum vanishes at $P_d$, contradicting the non-degeneracy hypothesis $\mathrm{ND}(n, d)$ (\code{hsub}). Thus $A = \mathrm{Fin}(t+1)$, which means precisely that
+\begin{equation}
+  \label{eq:all-equal}
+  \forall i \in \mathrm{Fin}(t+1), \qquad r_i^b \;=\; r_j^b \;\neq\; 0.
+\end{equation}
+Write $m := n / d$, and divide $m$ by $b > 0$ using Euclidean division: $m = b q + \mathrm{rem}$ with $q = m / b$ and $0 \le \mathrm{rem} < b$ (\code{Nat.div_add_mod}, \code{Nat.mod_lt}). By definition of $M$, we have $\mathrm{rem} \in \{0, \dots, b - 1\} \subseteq M$. Finally, set the nonzero scalar unit
+\[
+  u \;:=\; \bigl(r_j^b\bigr)^q \in \C^\times,
+\]
+which is nonzero because $r_j \neq 0$ (\code{pow_ne_zero}). For every index $i \in \mathrm{Fin}(t+1)$, equation~\eqref{eq:all-equal} implies
+\[
+  u \cdot r_i^{\mathrm{rem}}
+  \;=\; \bigl(r_j^b\bigr)^q \cdot r_i^{\mathrm{rem}}
+  \;=\; \bigl(r_i^b\bigr)^q \cdot r_i^{\mathrm{rem}}
+  \;=\; r_i^{b q + \mathrm{rem}}
+  \;=\; r_i^m.
+\]
+Since the vectors $(r_i^m)_{i=0}^t$ and $(r_i^{\mathrm{rem}})_{i=0}^t$ differ by the uniform nonzero scalar $u \in \C^\times$, \code{Projectivization.mk_eq_mk_iff} yields $P = \mathrm{pt}(m) = \mathrm{pt}(\mathrm{rem}) \in \mathrm{pt}(M)$.
+
+In both cases $P \in \mathrm{pt}(M)$. Hence $\Pnd \subseteq \mathrm{pt}(M)$ is finite, and~\eqref{eq:bound} follows immediately.
+\end{proof}
+
+\subsection{Immediate Structural Corollaries and Sharpness}
+
+The proof of Theorem~\ref{thm:main} yields two sharp corollaries that directly answer the supplementary observations in MathOverflow Question~271194~\cite{mo271194}.
+
+\begin{corollary}[Non-Degenerate Root Ratios Force Isolated Non-Degenerate Zeros]
+\label{cor:nonroot}
+Under the hypotheses of Theorem~\ref{thm:main}, suppose there exists at least one index $i \in \mathrm{Fin}(t+1)$ such that the ratio $r_i / r_j$ is \emph{not} a root of unity (which in particular holds whenever $r_i = 0$ for some $i \neq j$, or whenever $a(n)$ is a non-degenerate linear recurrence in the classical sense~\cite{everest2003recurrence}). Then \textbf{no} infinite progression $(a_0, b) \in s$ ($b > 0$) contains any non-degenerate zero of $a(n)$. Consequently, every non-degenerate zero is isolated ($b = 0$), and
+\[
+  |\Pnd| \;\le\; \sum_{\substack{(a_0, 0) \in s \\ a_0 > 0}} \tau(a_0) \;+\; \mathbf{1}_{(0, 0) \in s},
+\]
+where $\tau(a_0)$ denotes the number of positive divisors of $a_0$.
+\end{corollary}
+
+\begin{proof}
+In Case~2 of the proof of Theorem~\ref{thm:main}, any non-degenerate zero in a progression $(a_0, b) \in s$ with $b > 0$ forces~\eqref{eq:all-equal}, i.e., $(r_i / r_j)^b = 1$ for every $i \in \mathrm{Fin}(t+1)$. If $r_i / r_j$ is not a root of unity for some $i$, no positive integer $b$ can satisfy $(r_i / r_j)^b = 1$, ruling out Case~2 completely. For each isolated zero $n = a_0 > 0$, the quotient $m = a_0 / d$ takes at most $\tau(a_0)$ values, while $n = 0$ yields only $m = 0/d = 0$.
+\end{proof}
+
+\begin{proposition}[Exact Sharpness of Lean's Progression Bound $|M| = b$]
+\label{prop:sharp}
+For every integer $b \ge 2$, let $\zeta_b = e^{2\pi i / b}$ be a primitive $b$-th root of unity, and consider the $2$-term algebraic recurrence ($t = 1$)
+\[
+  a_b(n) \;=\; 2^n - (2\zeta_b)^n \;=\; 2^n (1 - \zeta_b^n).
+\]
+Its exact zero set is $Z(a_b) = \{b k \mid k \in \N\}$, covered by $s = \{(0, b)\}$, so Lean's finite index set is $M = \{0, 1, \dots, b - 1\}$ of size $|M| = b$. Then $\Pnd$ achieves the bound~\eqref{eq:bound} with exact equality:
+\[
+  \Pnd \;=\; \bigl\{ [1 : \zeta_b^r] \;\big|\; 0 \le r < b \bigr\}, \qquad |\Pnd| \;=\; |M| \;=\; b.
+\]
+\end{proposition}
+
+\begin{proof}
+At every zero $n = b k$, the two monomials are $2^{bk} \neq 0$ and $-(2\zeta_b)^{bk} = -2^{bk} \neq 0$, so neither singleton proper subsum vanishes; hence every zero is non-degenerate. For each $r \in \{1, \dots, b-1\}$, choosing $n = b r \in Z(a_b)$ and divisor $d = b \mid n$ gives $m = n/d = r$ and $P_d = [2^r : (2\zeta_b)^r] = [1 : \zeta_b^r]$. For $r = 0$, choosing $n = b \in Z(a_b)$ and $d = 1 \mid b$ gives $m = b$ and $P_1 = [2^b : (2\zeta_b)^b] = [1 : 1] = [1 : \zeta_b^0]$. Since $\zeta_b$ is primitive of order $b$, the $b$ points $[1 : \zeta_b^r]$ ($0 \le r < b$) are pairwise distinct. Combined with Theorem~\ref{thm:main} ($|\Pnd| \le |M| = b$), we obtain $|\Pnd| = b$.
+\end{proof}
+
+\section{Concrete Algebraic Recurrence Landscape and Computational Analysis}
+\label{sec:families}
+
+To complement the Lean~4 kernel proof with concrete computational insight across every regime of the dichotomy, we designed an independent pure-Python verifier (\code{scripts/01_verify_artifact.py}) implementing exact arithmetic in the cyclotomic field $\Q(\omega)$ ($\omega = \zeta_3 = e^{2\pi i / 3}$, $\omega^2 + \omega + 1 = 0$), with zero floating-point rounding and zero code shared with Lean~4 or Mathlib. We evaluate $7$ canonical algebraic recurrence families (\code{F1}--\code{F7}) over $0 \le n \le 120$, checking $306$ exact zeros and $1{,}679$ zero-divisor pairs $(n, d)$; the results are summarized in Table~\ref{tab:families} and visualized in Figure~\ref{fig:families}.
+
+\begin{table}[t]
+\centering
+\caption{Exact verification across $7$ algebraic Skolem--Mahler--Lech recurrence families ($0 \le n \le 120$, $\omega = \zeta_3 = e^{2\pi i/3}$). Here $|\mathcal{P}_{\mathrm{all}}^{\le 120}|$ counts all projective points $[r_i^{n/d}]$ for $n \le 120$ without non-degeneracy filtering, whereas $|\Pnd|$ is the exact cardinality of non-degenerate points and $|M|$ is Lean's explicit index bound from~\eqref{eq:Mset}.}
+\label{tab:families}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llllrrrrr@{}}
+\toprule
+ID & Recurrence $a(n)$ & Cover $s$ & Regime & Zeros & Pairs & $|\mathcal{P}_{\mathrm{all}}^{\le 120}|$ & $|\Pnd|$ & $|M|$ \\
+\midrule
+\code{F1} & $2^n - (-2)^n$ & $\{(0,2)\}$ & Pure scaling (sharp) & $61$ & $416$ & $2$ & $2$ & $2$ \\
+\code{F2} & $2^n + (2\omega)^n + (2\omega^2)^n$ & $\{(1,3),(2,3)\}$ & Cyclotomic scaling & $80$ & $323$ & $2$ & $2$ & $3$ \\
+\code{F3} & $2^n - (-2)^n + 3^n - (-3)^n$ & $\{(0,2)\}$ & Pure cancellation & $61$ & $416$ & $91$ & $0$ & $2$ \\
+\code{F4} & $-96(1^n+(-1)^n)+2^n(1+\omega^n+\omega^{2n})$ & $\{(6,0),(1,6),(5,6)\}$ & Hybrid cancel + iso. & $41$ & $103$ & $43$ & $4$ & $7$ \\
+\code{F5} & $15\cdot 1^n - 6\cdot 2^n + 3^n$ & $\{(2,0),(4,0)\}$ & Isolated zeros only & $2$ & $5$ & $3$ & $3$ & $5$ \\
+\code{F6} & $2^n - (-2)^n + 0^n$ & $\{(2,2)\}$ & Zero-root ($0 \in S$) & $60$ & $411$ & $2$ & $0$ & $2$ \\
+\code{F7} & $1^n - 2\cdot 1^n + 0^n$ & $\{(0,0)\}$ & Edge $n=0$, $0^0=1$ & $1$ & $5$ & $1$ & $1$ & $1$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Total verified across $7$ families ($\Pnd \subseteq \mathrm{pt}(M)$)}} & \textbf{306} & \textbf{1{,}679} & --- & \multicolumn{2}{r@{}}{\textbf{7/7 PASS}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  panel/.style={draw=black!35, rounded corners=4pt, fill=gray!3, inner sep=6pt},
+  fib/.style={draw, rounded corners=2pt, font=\scriptsize, inner sep=3.5pt, align=center},
+  ok/.style={fib, draw=teal!75!black, fill=teal!10},
+  bad/.style={fib, draw=red!75!black, fill=red!9},
+  iso/.style={fib, draw=blue!75!black, fill=blue!9},
+  ptnode/.style={circle, draw=orange!80!black, fill=orange!15, inner sep=1.8pt, font=\tiny\bfseries},
+]
+  % Panel 1: F1 & F2 (Single-fiber scaling)
+  \node[panel, minimum width=5.25cm, minimum height=5.05cm] (p1) at (0,0) {};
+  \node[font=\scriptsize\bfseries, anchor=north] at ($(p1.north)-(0,0.16)$) {Regime A: Scaling (\code{F1}, \code{F2})};
+  \node[ok] (f1b) at ($(p1.north)+(0,-1.18)$) {\code{F2}: $r=(2, 2\omega, 2\omega^2)$, $b=3$\\Single fiber $R(i)=8$: $A=\{0,1,2\}$};
+  \node[ptnode] (c0) at ($(p1.center)+(-1.35,0.12)$) {$0$};
+  \node[ptnode, draw=teal!80!black, fill=teal!22] (c1) at ($(p1.center)+(0.0,0.12)$) {$1$};
+  \node[ptnode, draw=teal!80!black, fill=teal!22] (c2) at ($(p1.center)+(1.35,0.12)$) {$2$};
+  \draw[->, bend left=22, gray] (c0) to (c1);
+  \draw[->, bend left=22, teal!75!black, thick] (c1) to (c2);
+  \draw[->, bend left=22, gray] (c2) to (c0);
+  \node[font=\scriptsize, text width=4.75cm, align=center, anchor=south] at ($(p1.south)+(0,0.22)$) {$\mathrm{pt}(M)$ has $3$ cyclic residues;\\$3 \nmid n \Rightarrow m \bmod 3 \in \{1,2\}$ ($|\Pnd|=2 < 3$).\\For \code{F1} ($b=2$), $|\Pnd|=|M|=2$ (sharp).};
+
+  % Panel 2: F3 (Multi-fiber cancellation)
+  \node[panel, minimum width=5.25cm, minimum height=5.05cm] (p2) at (5.65,0) {};
+  \node[font=\scriptsize\bfseries, anchor=north] at ($(p2.north)-(0,0.16)$) {Regime B: Cancellation (\code{F3})};
+  \node[bad] (f3a) at ($(p2.north)+(-1.18,-1.35)$) {Fiber $R=4$\\$A_4=\{0,1\}$\\$W_4 = 0$};
+  \node[bad] (f3b) at ($(p2.north)+(1.18,-1.35)$) {Fiber $R=9$\\$A_9=\{2,3\}$\\$W_9 = 0$};
+  \draw[dashed, red!70!black, thick] ($(p2.north)+(0,-0.78)$) -- ($(p2.north)+(0,-1.98)$);
+  \node[font=\scriptsize\bfseries, red!70!black] at ($(p2.center)+(0,-0.02)$) {$A_4 \neq \mathrm{Fin}(4)$ (proper vanishing!)};
+  \node[font=\scriptsize, text width=4.75cm, align=center, anchor=south] at ($(p2.south)+(0,0.22)$) {Unrestricted $\{P_d\}$ is infinite\\($[1:(-1)^m:(3/2)^m:(-3/2)^m]$,\\$91$ distinct points for $n \le 120$),\\yet \textbf{$\Pnd = \emptyset$}.};
+
+  % Panel 3: F4 (Hybrid cancellation + isolated non-degenerate zero)
+  \node[panel, minimum width=6.45cm, minimum height=5.05cm] (p3) at (11.9,0) {};
+  \node[font=\scriptsize\bfseries, anchor=north] at ($(p3.north)-(0,0.16)$) {Regime C: Hybrid Dynamics (\code{F4})};
+  \node[bad] (f4inf) at ($(p3.north)+(0,-1.18)$) {Progressions $(1,6), (5,6)$: $2$ fibers\\$A_1=\{0,1\},\; A_{64}=\{2,3,4\} \Rightarrow$ \textbf{all degenerate}};
+  \node[iso] (f4iso) at ($(p3.center)+(0,0.08)$) {Isolated zero $n = 6$ ($b = 0$):\\terms $\propto (-3, -3, 2, 2, 2)$ $\Rightarrow$ \textbf{non-degenerate!}};
+  \node[font=\scriptsize, text width=5.85cm, align=center, anchor=south] at ($(p3.south)+(0,0.22)$) {Divisors $d \in \{1,2,3,6\} \Rightarrow m \in \{6,3,2,1\} \subset M$.\\$43$ unrestricted points ($n \le 120$) filter cleanly\\to $|\Pnd| = 4$ exact points in $\PP^4(\C)$.};
+\end{tikzpicture}%
+}
+\caption{Geometric comparison of the three canonical regimes verified by \code{scripts/01_verify_artifact.py}: (A)~single-fiber periodic scaling (\code{F1}, \code{F2}); (B)~multi-fiber proper cancellation proving necessity of non-degeneracy (\code{F3}); and (C)~hybrid coexistence of infinitely many degenerate zeros with a non-degenerate isolated zero (\code{F4}).}
+\label{fig:families}
+\end{figure}
+
+Each family highlights a distinct mathematical aspect of Theorem~\ref{thm:main}:
+\begin{enumerate}
+  \item \textbf{Family~\code{F1} ($a(n) = 2^n - (-2)^n$, sharp attainment):} Instantiates Proposition~\ref{prop:sharp} at $b = 2$. Every even index $n = 2k$ is non-degenerate; across all $416$ zero-divisor pairs $(n, d)$ with $n \le 120$, $P_d$ takes exactly the $2$ values $[1:1]$ and $[1:-1]$, saturating $|M| = 2$.
+  \item \textbf{Family~\code{F2} ($a(n) = 2^n(1 + \omega^n + \omega^{2n})$, strict inclusion under scaling):} Over $\Q(\omega)$, $Z(a) = \{1+3k\} \cup \{2+3k\}$ has single $b=3$ fiber $R(i) = 8$ ($A = \{0, 1, 2\}$). Every zero is non-degenerate because $1 + \omega^n = -\omega^{2n} \neq 0$ for $3 \nmid n$. However, since $3 \nmid n$ forces $3 \nmid (n/d)$, the residue $m \bmod 3 = 0$ is never attained: $\Pnd = \{[1:\omega:\omega^2],\, [1:\omega^2:\omega]\}$ has exact size $2$, strictly smaller than $|M| = |\mathrm{pt}(M)| = 3$.
+  \item \textbf{Family~\code{F3} (strict necessity of non-degeneracy):} Already proved in Proposition~\ref{prop:necessity}: two distinct fibers $R = 4$ ($A_4 = \{0,1\}$) and $R = 9$ ($A_9 = \{2,3\}$) each have $W_x = 0$, killing all $61$ zeros up to $n \le 120$ and collapsing $91$ unrestricted projective points to $\Pnd = \emptyset$.
+  \item \textbf{Family~\code{F4} (hybrid infinite cancellation $+$ non-degenerate isolated zero):} Consider the $5$-term algebraic recurrence over $\Q(\omega)$,
+  \[
+    a(n) \;=\; -96 \cdot 1^n \;-\; 96 \cdot (-1)^n \;+\; 2^n \;+\; (2\omega)^n \;+\; (2\omega^2)^n.
+  \]
+  Evaluating $a(n)$ by residue class modulo $6$ reveals:
+  \begin{itemize}
+    \item $n \equiv 1, 5 \pmod 6$: both $-96(1^n + (-1)^n) = 0$ and $2^n(1 + \omega^n + \omega^{2n}) = 0$, giving two infinite progressions $(1, 6)$ and $(5, 6)$ whose zeros are \emph{all degenerate} (fibers $R = 1$ on $\{0, 1\}$ and $R = 64$ on $\{2, 3, 4\}$);
+    \item $n \equiv 3 \pmod 6$: $a(n) = 3 \cdot 2^n > 0$; \quad $n \equiv 2, 4 \pmod 6$: $a(n) = -192 < 0$;
+    \item $n \equiv 0 \pmod 6$: $a(n) = -192 + 3 \cdot 2^n = 0 \iff n = 6$, yielding a unique isolated zero!
+  \end{itemize}
+  At $n = 6$, the $5$ monomials are $(-96, -96, 64, 64, 64) = 32\cdot(-3, -3, 2, 2, 2)$. Since no nonempty proper subset of $\{-3, -3, 2, 2, 2\}$ sums to $0$, the isolated zero $n = 6$ is \emph{non-degenerate}! Its four divisors $d \in \{1, 2, 3, 6\}$ produce $m = 6/d \in \{6, 3, 2, 1\}$ and exactly $4$ distinct points in $\PP^4(\C)$:
+  \begin{align*}
+    \mathrm{pt}(1) &= [1 : -1 : 2 : 2\omega : 2\omega^2], &
+    \mathrm{pt}(2) &= [1 : 1 : 4 : 4\omega^2 : 4\omega], \\
+    \mathrm{pt}(3) &= [1 : -1 : 8 : 8 : 8], &
+    \mathrm{pt}(6) &= [1 : 1 : 64 : 64 : 64],
+  \end{align*}
+  all inside $\mathrm{pt}(M)$ where $M = \{0, 1, 2, 3, 4, 5, 6\}$, while $43$ unrestricted points arise already for $n \le 120$.
+  \item \textbf{Family~\code{F5} ($a(n) = 15 - 6\cdot 2^n + 3^n$, isolated zeros with divisor overlap):} No ratio among $\{1, 2, 3\}$ is a root of unity, so Corollary~\ref{cor:nonroot} applies. Here $a(2) = 15 - 24 + 9 = 0$, $a(4) = 15 - 96 + 81 = 0$, and $a(n) = 2^n((3/2)^n - 6) + 15 \ge 66 > 0$ for all $n \ge 5$, so $Z(a) = \{2, 4\}$ with cover $s = \{(2, 0), (4, 0)\}$. Both zeros are non-degenerate, and their divisor quotients $\{1, 2\} \cup \{1, 2, 4\} = \{1, 2, 4\}$ overlap at $m \in \{1, 2\}$, yielding $|\Pnd| = 3$ points $\{[1:2:3], [1:4:9], [1:16:81]\}$ inside $|M| = 5$.
+  \item \textbf{Families~\code{F6} and \code{F7} (zero-root and zero-index edge cases):} Family~\code{F6} ($a(n) = 2^n - (-2)^n + 0^n$, $Z(a) = \{2 + 2k\}$) directly exercises the subtle $0 \in S = \{4, 0\}$ branch of Lemma~\ref{lem:vandermonde} (fibers $A_4 = \{0, 1\}$ and $A_0 = \{2\}$ both vanish, so $\Pnd = \emptyset$). Family~\code{F7} ($a(n) = 1^n - 2\cdot 1^n + 0^n$, $Z(a) = \{0\}$) verifies $0^0 = 1$ non-degeneracy at $n = 0$ with arbitrary divisors $d \mid 0$, all mapping to $\mathrm{pt}(0) = [1:1:1]$ ($|\Pnd| = |M| = 1$).
+\end{enumerate}
+
+\section{Declaration Traceability, Verification, and Prior-Art Audit}
+\label{sec:verification}
+
+\subsection{Lean~4 Declaration Traceability and Kernel Hygiene}
+
+Following \code{leanblueprint} traceability standards, Table~\ref{tab:trace} maps every mathematical component of Sections~\ref{sec:statement}--\ref{sec:mainproof} to its exact Lean~4 declaration or proof block and line range in \code{lean/mo-271194.lean}. The two verified Lean~4 artifacts have the following exact cryptographic digests and metrics:
+\begin{itemize}
+  \item \code{lean/mo-271194.lean}: $166$ lines, $7{,}190$ bytes, $3$ theorems/lemmas (\code{sum_coeff_pow_eq_zero}, \code{main_proof}, \code{OMA.solution}), $0$ definitions, $0$ instances;\\
+        SHA-256: \tcode{66e85f4c24469bbad8088e682585ae767a418e53af7425188d7cd6cb537793e6}.
+  \item \code{lean/OMAStatements/S_mo_271194.lean}: $30$ lines, $1{,}298$ bytes, $1$ theorem (\code{main}), $1$ definition (\code{recurrence});\\
+        SHA-256: \tcode{949288913274fe399ade0adb14e08dab322c73123f8f62fd8ba11038165672fa}.
+\end{itemize}
+Both static inspection and the upstream \code{lefttosolve2/open-math-agents} kernel verifier (\code{tools/check.sh}, verdict: \code{accepted}) confirm zero forbidden tokens (\code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{implemented_by}, \code{extern}), exact type matching via \code{type_of\%} against \code{OMA.S_mo_271194.main}, and axioms strictly within the standard Lean~4 kernel set $\{\code{propext},\, \code{Classical.choice},\, \code{Quot.sound}\}$.
+
+\begin{table}[t]
+\centering
+\caption{Lean~4 declaration and proof-block traceability table mapping mathematical components to exact lines in \code{lean/mo-271194.lean}.}
+\label{tab:trace}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Mathematical Component & Lean~4 Declaration / Internal Step & Line(s) \\
+\midrule
+Statement import \& namespace & \tcode{OMAStatements.S_mo_271194}, \tcode{OMA.Mo271194Proof} & L1--L17 \\
+Exponential Vandermonde vanishing & \tcode{sum_coeff_pow_eq_zero} (\tcode{Finset.induction_on}) & L19--L62 \\
+\quad Forward-difference shift step & \tcode{hshift}, \tcode{hdiff}, \tcode{hrew}, \tcode{hsub}, \tcode{hhead} & L26--L47 \\
+\quad Domain cancellation \& $k=0$ base & \tcode{hs}, \tcode{sub_ne_zero}, \tcode{mul_eq_zero}, \tcode{hsum0} & L48--L62 \\
+Main theorem statement & \tcode{main_proof} & L64--L76 \\
+Explicit finite index set $M$ \& map $\mathrm{pt}$ & \tcode{M}, \tcode{pt}, \tcode{M.finite_toSet.image} & L78--L88 \\
+Branch 1: Isolated zero ($b = 0$) & \tcode{hb}, \tcode{hn_eq}, \tcode{Nat.div_le_self}, \tcode{omega} & L89--L98 \\
+Branch 2: Fiberwise regrouping ($b > 0$) & \tcode{R}, \tcode{S}, \tcode{hexp}, \tcode{Finset.sum_fiberwise_of_maps_to} & L99--L122 \\
+Fiber weight vanishing ($W_x = 0$) & \tcode{hfiber_zero} (via \tcode{sum_coeff_pow_eq_zero}) & L123 \\
+Anchor fiber $A$ \& subsum vanishing & \tcode{x0}, \tcode{A}, \tcode{hA_ne}, \tcode{hA_sum}, \tcode{Nat.div_mul_cancel} & L124--L137 \\
+Cancellation contradiction $\Rightarrow A = \mathrm{univ}$ & \tcode{hA_univ}, \tcode{hall} ($\forall i,\, r_i^b = r_j^b$) & L138--L144 \\
+Projective scaling via unit $u = (r_j^b)^q$ & \tcode{m}, \tcode{q}, \tcode{rem}, \tcode{u}, \tcode{Projectivization.mk_eq_mk_iff} & L145--L162 \\
+Final exported interface & \tcode{OMA.solution} (\tcode{type_of\%}) & L165--L166 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Python Cross-Verification}
+
+To provide dual verification sharing zero code with Lean~4 or Mathlib, \code{scripts/01_verify_artifact.py} (pure Python~3 standard library using exact \code{Fraction} and cyclotomic $\Q(\zeta_3)$ arithmetic) runs in $1.21\text{ s}$ and independently validates:
+\begin{enumerate}
+  \item \textbf{Static Lean hygiene:} exact SHA-256 checksums, exact line/byte/declaration counts ($166$ lines, $7{,}190$ bytes, $3$ theorems/lemmas for the proof; $30$ lines, $1{,}298$ bytes for the statement), zero forbidden tokens, and the exact \code{OMA.solution} type signature.
+  \item \textbf{Matrix-free Vandermonde shift elimination:} $4$ exact algebraic test suites mirroring \code{sum_coeff_pow_eq_zero}, including support sets containing $0 \in S$, cyclotomic roots in $\Q(\zeta_3)$, and a non-vanishing control verifying strict soundness.
+  \item \textbf{Concrete recurrence landscape (\code{F1}--\code{F7}):} exact zero-set equivalence against the progression cover $s$, exact fiberwise weight vanishing $W_x = 0$ on every infinite progression, exhaustive proper-subsum non-degeneracy testing across $306$ zeros and $1{,}679$ zero-divisor pairs $(n, d)$, and exact projective set equality confirming $\Pnd \subseteq \mathrm{pt}(M)$ across all $7$ families.
+\end{enumerate}
+
+\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+
+Before publication, \code{scripts/02_prior_art_audit.py} queried five authoritative primary sources directly (archived in \code{reports/prior_art_report.json}):
+\begin{itemize}
+  \item \textbf{Left-to-Solve upstream repository:} on commit \code{29f946d4efca}, \code{statements/mo-271194.lean} is present, \code{proofs/mo-271194.lean} is absent, and the live \code{/api/pending} queue reports zero competing submissions (\code{0-COMP}).
+  \item \textbf{Scholarly databases:} Zenodo and arXiv queries returned zero existing formalizations or preprints addressing \code{mo-271194}; OpenAlex and Crossref verified $9/9$ cited literature DOIs, grounding our exposition in Skolem~\cite{skolem1934verfahren}, Mahler~\cite{mahler1935arithmetische,mahler1956taylor}, Lech~\cite{lech1953note}, Evertse~\cite{evertse1984sums}, Hansel~\cite{hansel1986demonstration}, van~der~Poorten--Schlickewei~\cite{vanderpoorten1991zeros}, Everest~et~al.~\cite{everest2003recurrence}, Derksen~\cite{derksen2007skolem}, Ouaknine--Worrell~\cite{ouaknine2012decision}, de~Moura--Ullrich~\cite{moura2021lean4}, and the mathlib Community~\cite{mathlib2020lean}.
+\end{itemize}
+
+\paragraph{Methodology and AI-Tooling Disclosure.}
+Both the Lean~4 proof \code{lean/mo-271194.lean} and the companion verification and typesetting pipeline were developed using AI-assisted formalization and auditing workflows. Mathematical correctness does not rely on any language model or heuristic: every logical inference of Theorem~\ref{thm:main} is mechanically verified by the Lean~4 kernel (\code{v4.33.1}, standard axioms only), and every numerical, algebraic, and traceability claim in this paper is independently re-verified by deterministic Python code and an automated claim-evidence harness (\code{scripts/03_review_harness.py}).
+
+\paragraph{Acknowledgments.}
+We thank \code{joro} for posing MathOverflow Question~271194~\cite{mo271194}, the contributors of \code{lefttosolve2/open-math-agents} for formalizing \code{OMA.S_mo_271194.main}, and the Lean~4 and Mathlib communities for developing and maintaining \code{LinearAlgebra.Projectivization}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
