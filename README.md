@@ -1,14 +1,35 @@
 # Formally Verified Finiteness of Non-Degenerate Projective Zero-Divisor Points of Algebraic Linear Recurrences
 
+[![Lean 4 Kernel CI](https://github.com/h1neolzr7f/skolem-mahler-lech-nondegenerate-projective/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/h1neolzr7f/skolem-mahler-lech-nondegenerate-projective/actions/workflows/lean-verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24774180.svg)](https://doi.org/10.5281/zenodo.24774180)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2F%20MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blueviolet.svg)](lean/lean-toolchain)
-[![Kernel Axioms](https://img.shields.io/badge/Axioms-Standard%20Only-brightgreen.svg)](reports/verification_report.json)
 
 **Authors:** `litangking` ([ORCID 0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X), corresponding: `dinglitangking@gmail.com`), `yv bian` ([ORCID 0009-0002-6149-1264](https://orcid.org/0009-0002-6149-1264)), `hanhai bei` ([ORCID 0009-0002-3372-995X](https://orcid.org/0009-0002-3372-995X)), `freeman` ([ORCID 0009-0004-0913-7297](https://orcid.org/0009-0004-0913-7297)), `12gg` ([ORCID 0009-0001-2046-7703](https://orcid.org/0009-0001-2046-7703)), `YAN SANG` ([ORCID 0009-0001-8935-8572](https://orcid.org/0009-0001-8935-8572)), `JKLORI` ([ORCID 0009-0003-8860-3972](https://orcid.org/0009-0003-8860-3972)), `zorda` ([ORCID 0009-0003-7762-847X](https://orcid.org/0009-0003-7762-847X)), `Jasm1ne` ([ORCID 0009-0002-4589-3749](https://orcid.org/0009-0002-4589-3749))  
 **Affiliation:** Litang Academic Club (理塘学术俱乐部)  
-**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)  
+**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)   · **Statement Audit:** [`DEVIATIONS.md`](DEVIATIONS.md)  
 **Problem Reference:** [MathOverflow Question 271194](https://mathoverflow.net/questions/271194) (posed by `joro` on 2017-06-01; formalized in Lean 4 as `OMA.S_mo_271194.main` in `lefttosolve2/open-math-agents`)
+
+## Formal Statement (Third-Party Frozen)
+
+From [`lean/OMAStatements/S_mo_271194.lean`](lean/OMAStatements/S_mo_271194.lean) (third-party frozen statement by `lefttosolve2/open-math-agents benchmark`; see [`DEVIATIONS.md`](DEVIATIONS.md)):
+
+```lean
+theorem main :
+    ∀ (t : ℕ) (c r : Fin (t + 1) → ℂ)
+      (_hc : ∀ i, IsAlgebraic ℚ (c i)) (_hr : ∀ i, IsAlgebraic ℚ (r i))
+      (j : Fin (t + 1)) (hj : r j ≠ 0)
+      (s : Finset (ℕ × ℕ)),
+      {n | recurrence c r n = 0} =
+        ⋃ p ∈ (s : Set (ℕ × ℕ)), Set.range (fun k : ℕ => p.1 + p.2 * k) →
+      Set.Finite {P : ℙ ℂ (Fin (t + 1) → ℂ) |
+        ∃ n d : ℕ, 0 < d ∧ d ∣ n ∧ recurrence c r n = 0 ∧
+          (∀ A : Finset (Fin (t + 1)), A.Nonempty → A ≠ Finset.univ →
+            ∑ i ∈ A, c i * (r i ^ (n / d)) ^ d ≠ 0) ∧
+          P = Projectivization.mk ℂ (fun i => r i ^ (n / d))
+            (fun h => (pow_ne_zero _ hj) (congrFun h j))} := by
+  sorry
+```
 
 ## Main Result
 
@@ -29,8 +50,6 @@ We formally prove `OMA.S_mo_271194.main` (`OMA.solution`) in Lean 4, resolving M
 #    and 7 concrete algebraic recurrence families (306 zeros, 1,679 (n, d) pairs)
 python3 scripts/01_verify_artifact.py lean/mo-271194.lean lean/OMAStatements/S_mo_271194.lean reports/verification_report.json
 
-# 2. Run automated Claim-Evidence, Lean-Traceability, and Zenodo 100-point Readiness Audit
-python3 scripts/03_review_harness.py .
 
 # 3. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
@@ -44,6 +63,12 @@ lake exe cache get
 lake build OMAStatements.S_mo_271194
 lake env lean mo-271194.lean
 ```
+
+## Scope & Methodology Disclosure
+
+- **Catalog Tier**: `literal_note` (Literal Disproof / Technical Note)
+- **Statement Fidelity**: SCOPE CAVEAT: Assumes the Skolem-Mahler-Lech covering theorem as an input hypothesis in OMA.S_mo_271194.main and formalizes the Vandermonde elimination step.
+- **AI Assistance & Trust Boundary**: Open-access Zenodo preprint (not yet peer-reviewed by a traditional journal). Proof exploration, Lean 4 formalization, and manuscript drafting involved AI-assisted workflows under human curation; mathematical correctness rests solely on the Lean 4.33.1 kernel check against the frozen third-party statement (`OMA.S_mo_271194.main`) running publicly in [`.github/workflows/lean-verify.yml`](.github/workflows/lean-verify.yml) and the independent Python replay script. See [`DEVIATIONS.md`](DEVIATIONS.md).
 
 ## Repository Layout
 
